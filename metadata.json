@@ -1,0 +1,6 @@
+{
+  "name": "NetAudit",
+  "description": "Defensive network port-scan, banner-grab, and risk assessment dashboard for local and private networks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
