@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NetAudit - Network Risk Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">&#9670;</span>
+      <div>
+        <h1>NetAudit</h1>
+        <p class="tagline">Network security audit &amp; risk assessment - defensive use, your own systems only</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-lab" class="btn">Start demo lab</button>
+      <button id="btn-reset" class="btn btn-danger">Reset demo</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="alert" class="alert" role="alert" hidden></div>
+
+    <section class="panel" aria-labelledby="scan-title">
+      <h2 id="scan-title">Scan</h2>
+      <div class="scan-form">
+        <label>Target
+          <input id="target" type="text" value="127.0.0.1" spellcheck="false" autocomplete="off"
+                 maxlength="60" placeholder="127.0.0.1 or 192.168.1.0/24">
+        </label>
+        <label>Ports
+          <input id="ports" type="text" value="1-10000" spellcheck="false" autocomplete="off"
+                 maxlength="60" placeholder="1-1024 or 22,80,443">
+        </label>
+        <button id="btn-scan" class="btn btn-primary">Run scan</button>
+        <span id="status-pill" class="pill" aria-live="polite">Idle</span>
+      </div>
+      <p id="lab-line" class="muted small"></p>
+    </section>
+
+    <section class="cards" aria-label="Summary">
+      <div class="card"><span class="card-label">Open ports</span><span id="c-total" class="card-value">0</span></div>
+      <div class="card card-high"><span class="card-label">High</span><span id="c-high" class="card-value">0</span></div>
+      <div class="card card-medium"><span class="card-label">Medium</span><span id="c-medium" class="card-value">0</span></div>
+      <div class="card card-low"><span class="card-label">Low</span><span id="c-low" class="card-value">0</span></div>
+    </section>
+
+    <section class="panel" aria-labelledby="break-title">
+      <h2 id="break-title">Severity breakdown</h2>
+      <div id="breakdown" class="stack" role="img" aria-label="Severity breakdown bar"></div>
+      <p id="breakdown-legend" class="muted small"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="res-title">
+      <div class="res-head">
+        <h2 id="res-title">Results</h2>
+        <div class="filters">
+          <input id="f-search" type="search" placeholder="Search port, service, banner" aria-label="Search results">
+          <select id="f-risk" aria-label="Filter by risk">
+            <option value="">All risks</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <button id="f-clear" class="btn btn-small">Clear</button>
+          <button id="x-json" class="btn btn-small">Export JSON</button>
+          <button id="x-txt" class="btn btn-small">Export TXT</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Risk</th><th>Host</th><th>Port</th><th>Service</th><th>Rated by</th><th>Banner</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p id="empty" class="empty"></p>
+    </section>
+  </main>
+
+  <aside id="drawer" class="drawer" aria-hidden="true" aria-labelledby="d-title">
+    <div class="drawer-head">
+      <h2 id="d-title">Port details</h2>
+      <button id="d-close" class="btn btn-small" aria-label="Close details">Close</button>
+    </div>
+    <div id="d-body"></div>
+  </aside>
+
+  <footer class="foot muted small">Educational / defensive use only. Only 127.0.0.1 and private networks are accepted.</footer>
+  <script src="/app.js"></script>
+</body>
+</html>
